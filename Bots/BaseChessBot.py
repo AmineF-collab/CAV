@@ -20,12 +20,55 @@ def chess_bot(player_sequence, board, time_budget, **kwargs):
                 continue
             if y > 0 and board[x+1,y-1] != '' and board[x+1,y-1][-1] != color:
                 return (x,y), (x+1,y-1)
-            if y < board.shape[1] - 1 and board[x+1,y+1] != '' and board[x+1,y+1][1] != color:
+            if y < board.shape[1] - 1 and board[x+1,y+1] != '' and board[x+1,y+1][-1] != color:
                 return (x,y), (x+1,y+1)
-            elif board[x+1,y] == '':
+            if board[x+1,y] == '':
                 return (x,y), (x+1,y)
 
     return (0,0), (0,0)
 
+def knight_dance(player_sequence, board, time_budget, **kwargs):
+    color = player_sequence[1]
+    for x in range(board.shape[0]):
+        for y in range(board.shape[1]):
+            if board[x,y] != "n"+color:
+                continue
+            if x+2 <= 7 and y+1 <= 7 and board[x+2,y+1] != '' and board[x+2,y+1][-1] != color:
+                return (x,y), (x+2,y+1)
+            if x+2 <= 7 and y-1 >= 0 and board[x+2,y-1] != '' and board[x+2,y-1][-1] != color:
+                return (x,y), (x+2,y-1)
+            if x-2 >= 0 and y+1 <= 7 and board[x-2,y+1] != '' and board[x-2,y+1][-1] != color:
+                return (x,y), (x-2,y+1)
+            if x-2 >= 0 and y-1 >= 0 and board[x-2,y-1] != '' and board[x-2,y-1][-1] != color:
+                return (x,y), (x-2,y-1)
+            if x+1 <= 7 and y-2 >= 0 and board[x+1,y-2] != '' and board[x+1,y-2][-1] != color:
+                return (x,y), (x+1,y-2)
+            if x-1 >= 0 and y-2 >= 0 and board[x-1,y-2] != '' and board[x-1,y-2][-1] != color:
+                return (x,y), (x-1,y-2)
+            if x+1 <= 7 and y+2 <= 7 and board[x+1,y+2] != '' and board[x+1,y+2][-1] != color:
+                return (x,y), (x+1,y+2)
+            if x-1 >= 0 and y+2 <= 7 and board[x-1,y+2] != '' and board[x-1,y+2][-1] != color:
+                return (x,y), (x-1,y+2)
+            #Bonjour
+            if x+2 <= 7 and y+1 <= 7 and board[x+2,y+1] == '':
+                return (x,y), (x+2,y+1)
+            if x+2 <= 7 and y-1 >= 0 and board[x+2,y-1] == '':
+                return (x,y), (x+2,y-1)
+            if x-2 >= 0 and y-1 >= 0 and board[x-2,y-1] == '':
+                return (x,y), (x-2,y+1)
+            if x-2 >= 0 and y-1 >= 0 and board[x-2,y-1] == '':
+                return (x,y), (x-2,y-1)
+            if x-1 >= 0 and y-2 >= 0 and board[x-1,y-2] == '':
+                return (x,y), (x-1,y-2)
+            if x-1 >= 0 and y-2 >= 0 and board[x-1,y-2] == '':
+                return (x,y), (x-1,y-2)
+            if x+1 <= 7 and y+2 <= 7 and board[x+1,y+2] == '':
+                return (x,y), (x+1,y+2)
+            if x-1 >= 0 and y+2 <= 7 and board[x-1,y+2] == '':
+                return (x,y), (x-1,y+2)
+            
+    return (0,0), (0,0)
+
 #   Example how to register the function
+register_chess_bot("KMover", knight_dance)
 register_chess_bot("PawnMover", chess_bot)
